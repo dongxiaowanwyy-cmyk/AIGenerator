@@ -48,16 +48,15 @@ class TestCaseGenerator:
     def generate(
         self,
         requirement: str,
-        max_cases: int = 10,
         temperature: float = 0.7,
         use_enhancement: bool = True
     ) -> GenerationResult:
         """
         生成测试用例
+        根据需求自动生成详细完备的测试用例，不限制数量
         
         Args:
             requirement: 需求描述
-            max_cases: 最大用例数
             temperature: 生成温度
             use_enhancement: 是否使用RAG增强
             
@@ -74,12 +73,11 @@ class TestCaseGenerator:
             knowledge_segments = self._retrieve_knowledge(requirement)
             
             system_prompt = PromptBuilder.build_enhanced_prompt(
-                max_cases=max_cases,
                 history_cases=similar_cases,
                 knowledge_segments=knowledge_segments
             )
         else:
-            system_prompt = PromptBuilder.build_basic_prompt(max_cases)
+            system_prompt = PromptBuilder.build_basic_prompt()
         
         # 调用LLM生成
         response = self.llm.generate(
@@ -141,8 +139,7 @@ class TestCaseGenerator:
     def test_connection(self) -> bool:
         """测试LLM连接"""
         result = self.generate(
-            requirement="测试连接：用户登录功能",
-            max_cases=1,
+            requirement="测试连接：简单的用户登录功能，只需验证基本登录即可",
             use_enhancement=False
         )
         return result.success and len(result.test_cases) > 0
