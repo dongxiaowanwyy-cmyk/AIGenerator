@@ -21,8 +21,8 @@ class LLMConfig:
     api_base_url: str = "https://api.deepseek.com/v1/chat/completions"
     model_name: str = "deepseek-chat"
     temperature: float = 0.7
-    max_tokens: int = 4000
-    timeout: int = 60
+    max_tokens: int = 16000  # 增加token限制以支持生成更多测试用例
+    timeout: int = 180  # 增加超时时间，支持长文本生成
 
 
 @dataclass
