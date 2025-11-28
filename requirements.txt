@@ -1,7 +1,23 @@
-streamlit
-requests
-pandas
-scikit-learn
-json-repair
-PyPDF2
-uuid
+# Dependencies for AI Test Case Generator
+
+# Web Framework
+streamlit>=1.28.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Machine Learning (TF-IDF)
+scikit-learn>=1.3.0
+
+# PDF Processing
+PyPDF2>=3.0.0
+
+# JSON Repair
+json-repair>=0.25.0
+
+# Environment Variables (Optional)
+python-dotenv>=1.0.0

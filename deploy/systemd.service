@@ -1,0 +1,25 @@
+# Systemd service file for AI Tester
+# Place this file at /etc/systemd/system/ai-tester.service
+
+[Unit]
+Description=AI Test Case Generator
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ai-tester
+Environment="DEEPSEEK_API_KEY=your-api-key-here"
+ExecStart=/opt/ai-tester/venv/bin/streamlit run main.py --server.port=8501 --server.address=127.0.0.1
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/var/log/ai-tester/app.log
+StandardError=append:/var/log/ai-tester/error.log
+
+[Install]
+WantedBy=multi-user.target
+
+

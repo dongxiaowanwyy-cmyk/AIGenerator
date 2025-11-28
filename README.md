@@ -1,10 +1,12 @@
-# 基于DeepSeek等LLM模型的测试用例生成器（知识库增强版）
+# 🤖 AI测试用例生成器（知识库增强版）
 
-一个LLM驱动的工具，可基于需求描述生成全面的测试用例，通过RAG（检索增强生成）技术结合领域特定知识和历史测试用例进行增强。
+基于LLM+RAG技术的智能测试用例生成工具，通过检索增强生成技术，结合领域知识和历史用例，生成高质量的测试用例。
 
 ![AI测试用例生成器](https://img.shields.io/badge/AI-测试用例生成器-blue)
+![Python](https://img.shields.io/badge/Python-3.8+-green)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red)
 
-## 功能特点
+## ✨ 功能特点
 
 - 📝 从自然语言需求描述生成测试用例
 - 📚 上传PDF文档构建领域特定知识库
@@ -13,162 +15,171 @@
 - 🧠 支持基于知识增强和基础测试用例生成
 - 📊 基于Streamlit的简单直观用户界面
 
-## 安装方法
-
-1. 克隆代码仓库:
-   ```bash
-   git clone <仓库地址>
-   cd testcasegen
-   ```
-
-2. 安装依赖:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. 在脚本(`rag_test_gen.py`)中配置AI服务API密钥或使用环境变量。
-
-## 使用方法
-
-1. 启动应用:
-   ```bash
-   streamlit run rag_test_gen.py
-   ```
-
-2. 导航到"知识库管理"选项卡，上传领域特定的PDF文档。
-
-3. 进入"生成测试用例"选项卡，输入您的需求描述。
-
-4. 选择是否使用知识增强，然后点击"生成测试用例"。
-
-5. 查看并导出生成的测试用例。
-
-## 依赖项
-
-- streamlit
-- pandas
-- sklearn
-- PyPDF2
-- json_repair
-- requests
-- uuid
-
-## 知识库增强
-
-该工具使用RAG（检索增强生成）技术来增强测试用例生成:
-
-1. **上传PDF文档**: 系统从PDF文件中提取并分段内容
-2. **TF-IDF相似度**: 生成测试用例时，检索最相关的知识片段
-3. **上下文注入**: 将检索到的知识和类似的历史测试用例注入AI提示中
-4. **增强生成**: AI利用丰富的上下文生成更具领域感知的测试用例
-
-## 示例
-
-对于登录模块需求:
+## 📁 项目结构
 
 ```
-需要实现一个登录系统，具有用户名/密码认证、
-密码恢复、连续3次失败后账户锁定、
-以及记住我功能。
+AITester/
+├── config/                 # 配置模块
+│   ├── __init__.py
+│   └── settings.py         # 配置管理
+├── core/                   # 核心功能模块
+│   ├── llm/                # LLM调用模块
+│   │   ├── base.py         # LLM基类
+│   │   └── deepseek.py     # DeepSeek实现
+│   ├── rag/                # RAG检索模块
+│   │   ├── retriever.py    # 检索器
+│   │   └── vectorizer.py   # 向量化工具
+│   └── document/           # 文档处理模块
+│       ├── parser.py       # 文档解析器
+│       └── loader.py       # 文档加载器
+├── data/                   # 数据层模块
+│   ├── case_repository.py  # 测试用例仓库
+│   └── knowledge_base.py   # 知识库管理
+├── generators/             # 生成器模块
+│   ├── prompts.py          # 提示词模板
+│   └── test_case_generator.py  # 测试用例生成器
+├── ui/                     # UI模块
+│   ├── components/         # UI组件
+│   │   ├── sidebar.py      # 侧边栏
+│   │   └── display.py      # 展示组件
+│   ├── pages/              # 页面
+│   │   ├── test_case_page.py   # 测试用例生成页
+│   │   └── knowledge_page.py   # 知识库管理页
+│   ├── styles.py           # 样式定义
+│   └── app.py              # 应用主模块
+├── utils/                  # 工具模块
+│   ├── json_utils.py       # JSON处理工具
+│   └── file_utils.py       # 文件操作工具
+├── main.py                 # 主入口
+├── requirements.txt        # 依赖清单
+└── README.md               # 说明文档
 ```
 
-该工具将生成涵盖正常和边缘情况的结构化测试用例，
-每个用例都包含步骤、预期结果和优先级。
+## 🚀 快速开始
 
-## 数据存储
+### 1. 安装依赖
 
-- 历史测试用例存储在`test_cases.csv`中
-- 上传文档的知识片段存储在`knowledge_segments.csv`中
-
-## 许可证
-
-[MIT许可证](LICENSE)
-
-# AI Test Case Generator with Knowledge Enhancement
-
-An AI-powered tool for generating comprehensive test cases from requirement descriptions, enhanced with domain-specific knowledge and historical test cases using RAG (Retrieval-Augmented Generation).
-
-![AI Test Case Generator](https://img.shields.io/badge/AI-Test%20Case%20Generator-blue)
-
-## Features
-
-- 📝 Generate test cases from natural language requirement descriptions
-- 📚 Upload PDF documents to build a domain-specific knowledge base
-- 🔍 Automatically retrieve and leverage relevant knowledge to enhance test case quality
-- 💾 Learn from historical test cases to improve future generations
-- 🧠 Support for both knowledge-enhanced and basic test case generation
-- 📊 Simple and intuitive user interface with Streamlit
-
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd testcasegen
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Configure your AI service API key in the script (`rag_test_gen.py`) or use environment variables.
-
-## Usage
-
-1. Start the application:
-   ```bash
-   streamlit run rag_test_gen.py
-   ```
-
-2. Navigate to the "Knowledge Base Management" tab to upload domain-specific PDF documents.
-
-3. Go to the "Generate Test Cases" tab to enter your requirement description.
-
-4. Choose whether to use knowledge enhancement and click "Generate Test Cases".
-
-5. Review and export the generated test cases.
-
-## Dependencies
-
-- streamlit
-- pandas
-- sklearn
-- PyPDF2
-- json_repair
-- requests
-- uuid
-
-## Knowledge Base Enhancement
-
-This tool uses RAG (Retrieval-Augmented Generation) to enhance test case generation:
-
-1. **Upload PDF documents**: The system extracts and segments content from PDF files
-2. **TF-IDF similarity**: When generating test cases, the most relevant knowledge segments are retrieved
-3. **Context injection**: The retrieved knowledge and similar historical test cases are injected into the AI prompt
-4. **Enhanced generation**: AI generates more domain-aware test cases with the enriched context
-
-## Example
-
-For a login module requirement:
-
-```
-Need to implement a login system with username/password authentication, 
-password recovery, account lockout after 3 failed attempts, 
-and remember-me functionality.
+```bash
+pip install -r requirements.txt
 ```
 
-The tool will generate structured test cases covering normal and edge cases, 
-each with steps, expected results, and priority levels.
+### 2. 配置API密钥
 
-## Data Storage
+方式一：使用Streamlit secrets（推荐）
 
-- Historical test cases are stored in `test_cases.csv`
-- Knowledge segments from uploaded documents are stored in `knowledge_segments.csv`
+创建 `.streamlit/secrets.toml` 文件：
+```toml
+DEEPSEEK_API_KEY = "your-api-key-here"
+```
 
-## License
+方式二：使用环境变量
+```bash
+export DEEPSEEK_API_KEY="your-api-key-here"
+```
+
+### 3. 启动应用
+
+```bash
+streamlit run main.py
+```
+
+## 📖 使用指南
+
+### 生成测试用例
+
+1. 进入"生成测试用例"选项卡
+2. 在文本框中输入需求描述
+3. 选择是否启用知识库增强
+4. 点击"生成测试用例"按钮
+5. 查看并导出生成的测试用例
+
+### 管理知识库
+
+1. 进入"知识库管理"选项卡
+2. 上传PDF格式的领域文档
+3. 点击"处理文档"按钮
+4. 系统会自动分段并建立索引
+
+## 🔧 架构说明
+
+### RAG增强流程
+
+```
+用户需求 → TF-IDF向量化 → 检索相似知识 → 构建增强提示 → LLM生成 → 测试用例
+     ↓                         ↓
+历史用例库 ←──────────────── 知识库
+```
+
+### 模块职责
+
+| 模块 | 职责 |
+|------|------|
+| `config` | 统一管理配置项，支持多来源配置 |
+| `core/llm` | 封装LLM调用，支持扩展不同服务商 |
+| `core/rag` | 实现RAG检索逻辑 |
+| `core/document` | 处理各类文档的解析和分段 |
+| `data` | 管理数据持久化 |
+| `generators` | 核心业务逻辑，整合各模块生成用例 |
+| `ui` | Streamlit界面实现 |
+| `utils` | 通用工具函数 |
+
+## 🛠️ 扩展开发
+
+### 添加新的LLM服务
+
+1. 在 `core/llm/` 下创建新的实现类
+2. 继承 `BaseLLM` 基类
+3. 实现 `generate()` 和 `is_available()` 方法
+
+```python
+from core.llm.base import BaseLLM, LLMResponse
+
+class CustomLLM(BaseLLM):
+    def generate(self, prompt, system_prompt="", temperature=0.7, max_tokens=4000):
+        # 实现调用逻辑
+        pass
+    
+    def is_available(self):
+        # 检查服务可用性
+        pass
+```
+
+### 添加新的文档格式支持
+
+1. 在 `core/document/parser.py` 中创建新的解析器类
+2. 继承 `BaseParser` 基类
+3. 在 `DocumentLoader` 中注册解析器
+
+## 📝 示例
+
+输入需求：
+```
+需要实现一个登录系统，具有用户名/密码认证、密码恢复、
+连续3次失败后账户锁定、以及记住我功能。
+```
+
+输出测试用例：
+```json
+[
+  {
+    "用例编号": "TC-LOGIN-01",
+    "步骤": "输入正确的用户名和密码，点击登录",
+    "预期": "登录成功，跳转到首页",
+    "优先级": 1
+  },
+  {
+    "用例编号": "TC-LOGIN-02",
+    "步骤": "输入错误密码3次",
+    "预期": "账户被锁定，显示锁定提示",
+    "优先级": 1
+  }
+]
+```
+
+## 📄 许可证
 
 [MIT License](LICENSE)
 
 ---
 
+Made with ❤️ by AI Tester Team

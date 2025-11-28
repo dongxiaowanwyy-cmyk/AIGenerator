@@ -1,0 +1,37 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data (will be mounted as volume)
+data/*.csv
+temp/
+
+# Secrets (should use environment variables)
+.streamlit/secrets.toml
+
+# Old files
+rag_test_gen.py
+app.py
+api_tester.py
+
+# Docs
+*.md
+!README.md
+
+
